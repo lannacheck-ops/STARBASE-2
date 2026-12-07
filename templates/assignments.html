@@ -1,0 +1,67 @@
+{% extends "base.html" %} {% block body_class %}scrollable-page{% endblock %}
+{%block content %}
+
+<div class="star-page">
+  <div class="output">
+    <p>Random Star: ???</p>
+    <p>
+      Random Star Colour: {% if "colour" in redactedFields %} REDACTED {% else
+      %} {{randomStar["colour"]}} {% endif %}
+    </p>
+
+    <p>
+      Random Star Distance: {% if "distance" in redactedFields %} REDACTED {%
+      else %} {{randomStar["distance"]}} {% endif %}
+    </p>
+
+    <p>
+      Random Star Constellation: {% if "constellation" in redactedFields %}
+      REDACTED {% else %} {{randomStar["constellation"]}} {% endif %}
+    </p>
+
+    <p>
+      Random Star Brightness: {% if "brightness" in redactedFields %} REDACTED
+      {% else %} {{randomStar["brightness"]}} {% endif %}
+    </p>
+  </div>
+
+  <div class="formContainer">
+    <form id="starNameForm" action="{{url_for('submit_assignments')}}" method="post">
+      <label>INPUT STAR NAME:</label>
+      <input type="text" maxlength="20" placeholder="SUN" name="input_name" required />
+
+      <input type="submit" value="SUBMIT" />
+    </form>
+  </div>
+
+  {% if starMatch %}
+  <div class="congrats_popup" style="display: block">
+    <h2>CONGRATULATIONS</h2>
+    <p>You have successfully found the star with the missing information</p>
+    <p>Keep up the good work</p>
+    <button type="button" class="btn cancel" onclick="continueGame()">
+      CONTINUE
+    </button>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  function continueGame() {
+    fetch("/assignmentsDone", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        buttonClicked: true,
+      }),
+    }).then((response) => {
+      if (response.ok) {
+        // document.querySelector(".congrats_popup").style.display = "none";
+        window.location.href = "/assignments";
+      }
+    });
+  }
+</script>
+{% endblock %}
