@@ -2,17 +2,47 @@ from flask import Flask, render_template, request, session, redirect, url_for
 import random
 import os
 import json
+from flask_pymongo import PyMongo
+from dotenv import load_dotenv
 
 from api.starGuess import fetch_stars, assignStarInfo, randomStarInfo
 from api.spacecatalog import filtered_stars
 
+load_dotenv()  # Load variables from .env and .flaskenv
+db_name = os.getenv('DATABASE_NAME')
+db_user = os.getenv('MONGODB_USERNAME')
+db_pass = os.getenv('MONGODB_PASSWORD')
+# print(db_user)
+
+
+uri = os.getenv("MONGODB_URI")
+uri = uri + f"/{db_name}?retryWrites=true&w=majority"
+
 app = Flask(__name__)
+app.config["MONGO_URI"] = uri
 app.secret_key = 'Leon_Kennedy_Starbase'
 
+mongo = PyMongo(app)
+repoName = 'starbase_UserInfo'
 @app.route('/')
 def homepage():
     return render_template('index.html')
 
+@app.route('/passToFlask')
+def passToFlask():
+    searchField = request.args['input_name']
+    app.logger.info('go mongo')
+    try:
+        results = mongo.db.starbase_UserInfo.find_one({"user_name": searchField})
+        if results is None:
+            
+            return ({"test-response": 'NO USER FOUND'})
+        else:
+            return ({"test-response": results["user_name"]})
+          #return the file name
+        
+    except Exception as e:
+        print(e)
 
 @app.route('/stars', methods=["GET"])
 def star_page():
