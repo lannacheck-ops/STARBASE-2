@@ -37,24 +37,55 @@ window.onload = function () {
 
     });
 
-    signUpBtn.addEventListener("click", () => {
+    starbaseBaseSignUp.addEventListener("click", (event) => {
 
-        starbaseBaseSignUp.innerHTML =
-            `<h2>CREATE AN ACCOUNT</h2>
-            <form id="signInForm" action="">
+        if (event.target.id === "signUp") {
+
+            console.log("SIGN UP BUTTON CLICKED!");
+
+            starbaseBaseSignUp.innerHTML = `
+            <h2>CREATE AN ACCOUNT</h2>
+            <form id="signInForm">
                 <p><label>INPUT USER NAME:</label></p>
                 <p>
                     <input type="text" maxlength="20" placeholder="Ex:Luna" name="input_name" required />
-                    <input id="submitSignUp" type="submit" value="SUBMIT"/>
+                    <input type="submit" value="SUBMIT"/>
                 </p>
-            </form>`;
+            </form>
+        `;
+            let signInForm = document.querySelector("#signInForm")
+            signInForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
 
-        console.log("SIGN UP Button clicked!");
-
+                console.log("post form clicked")
+                let form = document.querySelector("#signInForm");
+                let data = new FormData(form);
+                try {
+                    let res = await fetch("/postUserAccount",
+                        {
+                            method: 'POST',
+                            body: data
+                        }
+                    );
+                    let resJSON = await res.json();
+                    displayResponse(resJSON["user_name"])
+                    console.log(resJSON);
+                } catch (err) {
+                    console.log(err);
+                }
+            })
+        }
     });
 
+
     function displayResponse(theResult) {
-        console.log("went into mongo");
-        starbaseBaseSignUp.innerHTML = `<p>${theResult}</p>`;
+        if (theResult == 'NO USER FOUND' || theResult == 'USER ALREADY EXISTS') {
+            starbaseBaseSignUp.innerHTML = `<p>${theResult}</p> <p><button type="button" id="signUp">
+                    ADD USER
+                </button></p>`
+        }
+        else {
+            starbaseBaseSignUp.innerHTML = `<h3>WELCOME ${theResult}</h3> `;
+        }
     }
 };

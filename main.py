@@ -43,6 +43,24 @@ def passToFlask():
         
     except Exception as e:
         print(e)
+@app.route('/postUserAccount', methods = ['POST'])
+def postUserAccount():
+    
+    dataToMongo = {'user_name': request.form['input_name']}
+    try:
+        userNameResult =  mongo.db.starbase_UserInfo.find_one({"user_name": request.form['input_name']})
+        # If the username is not already in the database it can be added to the database
+        if userNameResult is None:       
+            res = mongo.db.starbase_UserInfo.insert_one(dataToMongo)
+            #return the user name
+            return({"user_name":request.form['input_name']})
+        # If the username already exists send already exists message
+        else:
+            return ({"test-response": 'USER ALREADY EXISTS'})
+        
+    
+    except Exception as e:
+        print(e)
 
 @app.route('/stars', methods=["GET"])
 def star_page():

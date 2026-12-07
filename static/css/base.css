@@ -211,6 +211,7 @@ input[type=submit]:hover {
 
 .starbase_signup p,
 .starbase_signup h2,
+.starbase_signup h3,
 .starbase_signup div {
   text-align: center;
   padding: 10px;
