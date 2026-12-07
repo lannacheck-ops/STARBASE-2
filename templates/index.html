@@ -1,5 +1,7 @@
-{% extends "base.html" %} 
-
+{% extends "base.html" %}
+{% block scriptblock %}
+<script src="{{url_for('static',filename='js/signUp.js')}}"></script>
+{% endblock %}
 {% block content %}
 <p class="welcome-msg_1">Welcome, STARBASE employee.</p>
 
@@ -9,8 +11,20 @@
   continued operations.<br>
 </p>
 
-<!-- <p class="welcome-msg_3">
-  Please finish all assignments.
-</p> -->
+<div class="starbase_signup">
+  <h2>WELCOME TO STARBASE</h2>
+  <p>Before you proceed log into an existing account or create a new one</p>
+  <div class="button_container">
+    <button type="button" class="btn cancel">
+      LOG IN
+    </button>
+    <button type="button" class="btn cancel">
+      ADD USER
+    </button>
+  </div>
+
+  <p>Keep up the good work</p>
+</div>
+
 
 {% endblock %}
