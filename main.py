@@ -25,7 +25,7 @@ app.secret_key = 'Leon_Kennedy_Starbase'
 mongo = PyMongo(app)
 repoName = 'starbase_UserInfo'
 @app.route('/')
-def homepage():
+def loginPage():
     return render_template('index.html')
 
 @app.route('/welcomePage')

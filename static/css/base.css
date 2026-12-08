@@ -50,7 +50,12 @@ body {
   font-size: clamp(18px, 2vw, 30px);
   font-family: "Hacker";
   cursor: default;
+  padding-top: 15px;
   margin: 0 10px 0;
+}
+
+.welcome-msg_1 {
+  margin-top: 30px;
 }
 
 .welcome-msg_3 {
@@ -63,6 +68,10 @@ body {
   flex-direction: column;
   justify-content: space-between;
   height: clamp(100px, 19vh, 180px);
+}
+
+header {
+  padding-bottom: 20px;
 }
 
 ul {
@@ -350,10 +359,25 @@ body.scrollable-page::-webkit-scrollbar-thumb {
 .star-search {
   background-color: black;
   border: solid 2px #39ff14;
-  margin: 20px;
-  padding: 15px;
+  /* margin: 20px; */
+  padding: 30px;
   width: 410px;
   color: #39ff14;
+}
+
+.star-search_container {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  z-index: 100;
+  background-color: black;
+  border: solid 2px #39ff14;
+  border-radius: 5px;
+}
+
+.star-search_container h3,
+.star-search_container form {
+  padding: 10px;
 }
 
 .star-search::placeholder {
@@ -384,4 +408,12 @@ button {
   color: #39ff14;
   padding: 10px;
   border: 2px solid #39ff14;
+  cursor: pointer;
+  transition: outline 0.1s ease-in-out, background-color 0.1s ease-in-out
+}
+
+button:hover {
+  outline: 2px solid rgb(173, 243, 185);
+  outline-offset: 2px;
+  background-color: #2d302e;
 }

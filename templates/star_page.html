@@ -1,25 +1,26 @@
-{% extends "base.html" %} 
+{% extends "base.html" %}
 
 {% block body_class %}scrollable-page{% endblock %}
 
 {%block content %}
+<div class="star-search_container">
+  <form id="star-search" method="GET">
+    <input class="star-search" type="text" name="search" placeholder="SEARCH STARDEX" />
+    <button type="submit">SEARCH</button>
+  </form>
+  <h3>RESULTS FOR {{ query }}</h3>
+</div>
 
-<form id="star-search" method="GET">
-  <input class="star-search" type="text" name="search" placeholder="SEARCH STARDEX" />
-  <button type="submit">SEARCH</button>
-</form>
-
-<h3>RESULTS FOR {{ query }}</h3>
 
 {% if stars %}
-  <ul>
-    {% for star in results %}
-      <li>{{ star }}</li>
-    {% endfor %}
-  </ul>
-  {% else %}
-    <p>No Results Found.</p>
-  {% endif %}
+<ul>
+  {% for star in results %}
+  <li>{{ star }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No Results Found.</p>
+{% endif %}
 
 <div class="star-page">
   <div class="output">
