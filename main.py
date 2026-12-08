@@ -118,23 +118,39 @@ def assignments():
     return render_template("assignments.html", randomStar= randomStarInfoCopy, redactedFields=redacted_fields, starMatch = session['starMatch'])
 
 
-@app.route('/submitAssignments', methods = ['POST', 'GET'])
+@app.route('/submitAssignments')
 def submit_assignments():
     if 'submittedNames' in session:
         session['submittedNames'] = session['submittedNames']
     else:
          session['submittedNames'] = []
 
-    session['submittedNames'].append(request.form['input_name'])
-    currentGuess = session['submittedNames'][-1]
+    session['submittedNames'].append(request.args['input_name'])
+    currentGuess = request.args['input_name']
     if session['randomStar']['name'].lower() == currentGuess.lower():
         starMatch = True
     else:
         starMatch = False
     app.logger.info(session['submittedNames'], starMatch)
     session['starMatch'] = starMatch
-    return redirect(url_for('assignments'))
+    return ({'assignmentDone': starMatch, 'starName': session['randomStar']['name']})
 
+# @app.route('/submitAssignments', methods = ['POST', 'GET'])
+# def submit_assignments():
+#     if 'submittedNames' in session:
+#         session['submittedNames'] = session['submittedNames']
+#     else:
+#          session['submittedNames'] = []
+
+#     session['submittedNames'].append(request.form['input_name'])
+#     currentGuess = session['submittedNames'][-1]
+#     if session['randomStar']['name'].lower() == currentGuess.lower():
+#         starMatch = True
+#     else:
+#         starMatch = False
+#     app.logger.info(session['submittedNames'], starMatch)
+#     session['starMatch'] = starMatch
+#     return redirect(url_for('assignments'))
 
 @app.route('/assignmentsDone', methods = ['POST'])
 def did_assignments():

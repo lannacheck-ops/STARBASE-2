@@ -1,6 +1,8 @@
 {% extends "base.html" %} {% block body_class %}scrollable-page{% endblock %}
+{% block scriptblock %}
+<script src="{{url_for('static',filename='js/submitAssignment.js')}}"></script>
+{% endblock %}
 {%block content %}
-
 <div class="star-page">
   <div class="output">
     <p>Random Star: ???</p>
@@ -26,42 +28,12 @@
   </div>
 
   <div class="formContainer">
-    <form id="starNameForm" action="{{url_for('submit_assignments')}}" method="post">
+    <form id="starNameForm" action="">
       <label>INPUT STAR NAME:</label>
-      <input type="text" maxlength="20" placeholder="SUN" name="input_name" required />
+      <input type="text" maxlength="20" placeholder="SUN" name="input_name" required id="inputStarText" />
 
       <input type="submit" value="SUBMIT" />
     </form>
   </div>
 
-  {% if starMatch %}
-  <div class="congrats_popup" style="display: block">
-    <h2>CONGRATULATIONS</h2>
-    <p>You have successfully found the star with the missing information</p>
-    <p>Keep up the good work</p>
-    <button type="button" class="btn cancel" onclick="continueGame()">
-      CONTINUE
-    </button>
-  </div>
-  {% endif %}
-</div>
-
-<script>
-  function continueGame() {
-    fetch("/assignmentsDone", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        buttonClicked: true,
-      }),
-    }).then((response) => {
-      if (response.ok) {
-        // document.querySelector(".congrats_popup").style.display = "none";
-        window.location.href = "/assignments";
-      }
-    });
-  }
-</script>
-{% endblock %}
+  {% endblock %}

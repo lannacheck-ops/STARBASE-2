@@ -242,8 +242,25 @@ input[type=submit]:hover {
   }
 }
 
-.animate-popUp {
-  animation: popUp 0.2s ease-out forwards;
+@keyframes shake {
+  0% {
+    transform: translate(30%, 30%);
+    border-color: red;
+  }
+
+  50% {
+    transform: translate(-30%, -30%);
+  }
+
+  100% {
+    transform: translate(0, 0);
+    border-color: white;
+  }
+}
+
+.animate-shake {
+  animation: shake 0.1s ease-in-out 3;
+
 }
 
 .starbase_signup h2 {
