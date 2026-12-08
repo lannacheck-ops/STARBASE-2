@@ -6,25 +6,26 @@
 {% block body_class %}scrollable-page{% endblock %}
 
 {% block content %}
-<div class="formContainer" style="margin-left: 20px;">
-    <form id="starAttributesForm" action="">
-        <p><label for="star_colour">MATCH THE STAR COLOUR</label></p>
-        <p><select id="star_colour" name="star_colour" class="select_input" required>
-                {% for colours in starColours %}
-                <option value="{{ colours }}">{{ colours }}</option>
-                {% endfor %}
-            </select>
-        </p>
-        <p><label for="star_brightness">MATCH THE STAR BRIGHTNESS</label></p>
-        <p><select id="star_brightness" name="star_brightness" required class="select_input">
-                {% for brightness in starBrightness %}
-                <option value="{{ brightness }}">{{ brightness }}</option>
-                {% endfor %}
-            </select>
-        </p>
-        <p><input type="submit" value="SUBMIT" /></p>
-    </form>
+<div class="imageAssignment">
+    <div class="formContainer" style="margin-left: 20px;">
+        <form id="starAttributesForm" action="">
+            <p><label for="star_colour">MATCH THE STAR COLOUR</label></p>
+            <p><select id="star_colour" name="star_colour" class="select_input" required>
+                    {% for colours in starColours %}
+                    <option value="{{ colours }}">{{ colours }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p><label for="star_brightness">MATCH THE STAR BRIGHTNESS</label></p>
+            <p><select id="star_brightness" name="star_brightness" required class="select_input">
+                    {% for brightness in starBrightness %}
+                    <option value="{{ brightness }}">{{ brightness }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p><input type="submit" value="SUBMIT" /></p>
+        </form>
+    </div>
+    <div class="retrive_image"><img src={{imgPath}} /></div>
 </div>
-<div class="retrive_image"><img src={{imgPath}} /></div>
-
 {% endblock %}

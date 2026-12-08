@@ -150,6 +150,37 @@ def submit_assignments():
     session['starMatch'] = starMatch
     return ({'assignmentDone': starMatch, 'starName': session['randomStar']['name']})
 
+
+@app.route('/submitImageAssignments')
+def submit_image_assignments():
+    colourMatch = False
+    brightnessMatch = False
+    descriptionMatch = False
+    if 'submittedColours' in session:
+        session['submittedColours'] = session['submittedColours']
+    else:
+        session['submittedColours'] = []
+
+
+    session['submittedColours'].append(request.args['star_colour'])
+    colourGuess = request.args['star_colour']
+
+    if session['randomStar']['colour'].lower() == colourGuess.lower():
+        colourMatch = True
+    else:
+        colourMatch = False
+
+    brightnessGuess = request.args['star_brightness']      
+    if session['randomStar']['brightness'].lower() == brightnessGuess.lower():
+        brightnessMatch = True
+    else:
+        brightnessMatch = False
+    if brightnessMatch and colourMatch:
+        descriptionMatch = True
+    app.logger.info(session['submittedColours'], colourMatch)
+    session['colourMatch'] = colourMatch
+    return ({'assignmentDone': descriptionMatch, 'starColor': session['randomStar']['colour'], 'starBrightness': session['randomStar']['brightness'] , 'brightnessMatch': brightnessMatch, 'colourMatch': colourMatch})
+
 @app.route('/fetchScoreData')
 def fetchScoreData():
     result = mongo.db.starbase_UserInfo.find().sort("score",-1)
@@ -189,7 +220,11 @@ def did_assignments():
         session.pop('submittedNames')
         
     return '', 204
-
+@app.route('/imageAssignmentsDone')
+def did_image_assignments():
+    session['starMatch'] = False
+    session.pop('randomStar')
+    return '', 204
 @app.route('/menu')
 def menu():
     return render_template('menu.html')
