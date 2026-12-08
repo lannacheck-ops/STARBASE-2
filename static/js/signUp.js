@@ -117,7 +117,7 @@ window.onload = function () {
                 </div></p>`
         }
         else {
-            starbaseBaseSignUp.innerHTML = `<h3>WELCOME ${theResult}</h3> `;
+            window.location.href = "/welcomePage";
         }
     }
 };

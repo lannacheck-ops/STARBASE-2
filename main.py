@@ -28,6 +28,10 @@ repoName = 'starbase_UserInfo'
 def homepage():
     return render_template('index.html')
 
+@app.route('/welcomePage')
+def welcomePage():
+    return render_template('welcomePage.html')
+
 @app.route('/passToFlask')
 def passToFlask():
     searchField = request.args['input_name']
@@ -36,6 +40,7 @@ def passToFlask():
         if results is None:          
             return ({"test-response": 'NO USER FOUND'})
         else:
+            session['user_name']= request.args['input_name']
             return ({"test-response": results["user_name"]})
           #return the file name
         
@@ -51,8 +56,9 @@ def postUserAccount():
     try:
         userNameResult =  mongo.db.starbase_UserInfo.find_one({"user_name": request.form['input_name']})
         # If the username is not already in the database it can be added to the database
-        if userNameResult['user_name'] is None:       
+        if userNameResult is None:       
             res = mongo.db.starbase_UserInfo.insert_one(dataToMongo)
+            session['user_name']= request.form['input_name']
             #return the user name
             return({"response":request.form['input_name']})
         # If the username already exists send already exists message
