@@ -67,7 +67,7 @@ window.onload = function () {
                     console.log("Fetch error:", err);
                 }
             });
-            // updateScore();
+            updateScore();
             // fetchScoreData();
         }
         else {
@@ -107,59 +107,59 @@ window.onload = function () {
             // Fetch goes to that url that is defined in main.py
             let res = await fetch(url)
             let resJSON = await res.json()
-            console.log(resJSON['score'])
+            console.log(resJSON['score_image'])
         }
         catch (err) {
             console.log(err)
         }
     }
-    // async function fetchScoreData() {
-    //     console.log('hey')
-    //     const url = `/fetchScoreData`;
+    async function fetchScoreData() {
+        console.log('hey')
+        const url = `/fetchImageScoreData`;
 
-    //     try {
-    //         // Fetch goes to that url that is defined in main.py
-    //         let res = await fetch(url)
-    //         let resJSON = await res.json()
-    //         console.log(resJSON)
-    //         diaplayTopEmployees(resJSON['result'])
-    //     }
-    //     catch (err) {
-    //         console.log(err)
-    //     }
-    //     // Update the score every 30 seconds
-    //     setTimeout(fetchScoreData, 30000);
-    // }
+        try {
+            // Fetch goes to that url that is defined in main.py
+            let res = await fetch(url)
+            let resJSON = await res.json()
+            console.log(resJSON)
+            diaplayTopEmployees(resJSON['result'])
+        }
+        catch (err) {
+            console.log(err)
+        }
+        // Update the score every 30 seconds
+        setTimeout(fetchScoreData, 30000);
+    }
 
-    // fetchScoreData();
-    // function diaplayTopEmployees(employeesData) {
-    //     let parent = document.querySelector(".top_employee_container");
-    //     parent.innerHTML = '<h3>TOP EMPLOYEES</h3>'
-    //     let max = 3;
-    //     let maxScore = employeesData[0]['score']
-    //     for (let i = 0; i < max; i++) {
-    //         parent.innerHTML += `<p>${employeesData[i]['user_name']}</p><div class='score_bar' id=${i}></div>`
-    //         let scoreBar = document.getElementById(`${i}`);
-    //         scoreBar.style.width = `${(employeesData[i]['score'] / maxScore) * 90}%`
-    //         let scoreBars = document.querySelectorAll('.score_bar');
-    //         let tooltip = document.querySelector("#score_tooltip");
+    fetchScoreData();
+    function diaplayTopEmployees(employeesData) {
+        let parent = document.querySelector(".top_employee_container");
+        parent.innerHTML = '<h3>TOP EMPLOYEES</h3>'
+        let max = 3;
+        let maxScore = employeesData[0]['score_image']
+        for (let i = 0; i < max; i++) {
+            parent.innerHTML += `<p>${employeesData[i]['user_name']}</p><div class='score_bar' id=${i}></div>`
+            let scoreBar = document.getElementById(`${i}`);
+            scoreBar.style.width = `${(employeesData[i]['score_image'] / maxScore) * 90}%`
+            let scoreBars = document.querySelectorAll('.score_bar');
+            let tooltip = document.querySelector("#score_tooltip");
 
-    //         scoreBars.forEach((bar, index) => {
+            scoreBars.forEach((bar, index) => {
 
-    //             bar.addEventListener("mouseenter", () => {
-    //                 tooltip.style.display = "block";
-    //                 tooltip.innerHTML = `<p>${employeesData[index]['score']} completed</p>`;
-    //             });
+                bar.addEventListener("mouseenter", () => {
+                    tooltip.style.display = "block";
+                    tooltip.innerHTML = `<p>${employeesData[index]['score_image']} completed</p>`;
+                });
 
-    //             bar.addEventListener("mousemove", (event) => {
-    //                 tooltip.style.left = `${event.clientX + 15}px`;
-    //                 tooltip.style.top = `${event.clientY + 15}px`;
-    //             });
+                bar.addEventListener("mousemove", (event) => {
+                    tooltip.style.left = `${event.clientX + 15}px`;
+                    tooltip.style.top = `${event.clientY + 15}px`;
+                });
 
-    //             bar.addEventListener("mouseleave", () => {
-    //                 tooltip.style.display = "none";
-    //             });
-    //         })
-    //     }
-    // }
+                bar.addEventListener("mouseleave", () => {
+                    tooltip.style.display = "none";
+                });
+            })
+        }
+    }
 }

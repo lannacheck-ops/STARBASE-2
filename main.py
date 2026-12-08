@@ -43,6 +43,7 @@ def passToFlask():
         else:
             session['user_name']= request.args['input_name']
             session['score']= results['score']
+            session['score_image']= results['score_image']
             return ({"test-response": results["user_name"]})
           #return the file name
         
@@ -53,17 +54,19 @@ def postUserAccount():
     
     dataToMongo = {
         'user_name': request.form['input_name'],
-        'score': 0
+        'score': 0,
+        'score_image': 0
         }
     try:
         userNameResult =  mongo.db.starbase_UserInfo.find_one({"user_name": request.form['input_name']})
         # If the username is not already in the database it can be added to the database
         if userNameResult is None:       
             res = mongo.db.starbase_UserInfo.insert_one(dataToMongo)
-            session['user_name']= request.form['input_name']
-            session['score']= userNameResult['score']
-            #return the user name
-            return({"response":request.form['input_name']})
+            session['user_name'] = dataToMongo['user_name']
+            session['score'] = dataToMongo['score']
+            session['score_image'] = dataToMongo['score_image']
+
+            return {"response": dataToMongo['user_name']}
         # If the username already exists send already exists message
         else:
             return ({"response": 'USER ALREADY EXISTS'})
@@ -90,9 +93,9 @@ def updateScore():
     try:
         updateScore =  mongo.db.starbase_UserInfo.find_one_and_update(
             {'user_name' :session['user_name']},
-            {'$set':{'score': session['score']}}
+            {'$set':{'score': session['score'], 'score_image': session['score_image']}}
             )
-        return ({'score': session['score']})
+        return ({'score': session['score'], 'score_image': session['score_image']})
           
         
     except Exception as e:
@@ -177,6 +180,7 @@ def submit_image_assignments():
         brightnessMatch = False
     if brightnessMatch and colourMatch:
         descriptionMatch = True
+        session['score_image'] +=1
     app.logger.info(session['submittedColours'], colourMatch)
     session['colourMatch'] = colourMatch
     return ({'assignmentDone': descriptionMatch, 'starColor': session['randomStar']['colour'], 'starBrightness': session['randomStar']['brightness'] , 'brightnessMatch': brightnessMatch, 'colourMatch': colourMatch})
@@ -184,6 +188,11 @@ def submit_image_assignments():
 @app.route('/fetchScoreData')
 def fetchScoreData():
     result = mongo.db.starbase_UserInfo.find().sort("score",-1)
+    return({'result': result})
+
+@app.route('/fetchImageScoreData')
+def fetchImageScoreData():
+    result = mongo.db.starbase_UserInfo.find().sort("score_image",-1)
     return({'result': result})
 
 @app.route('/assignmentsDone', methods = ['POST'])
@@ -224,6 +233,7 @@ def did_assignments():
 def did_image_assignments():
     session['starMatch'] = False
     session.pop('randomStar')
+    session.pop('randomImageIndex')
     return '', 204
 @app.route('/menu')
 def menu():
@@ -238,17 +248,23 @@ def getStarImage():
 # If there is a random star in session set the randomstar to that session key
     if 'randomStar' in session:
          randomStarInfoCopy = session['randomStar']
+         
     # If there is no random star generated in the sesssion create a new one
     else:
         # Choose a random star from the filtered star list
         randomStar = random.choice(filtered_stars)
-        
         assignStarInfo(randomStar)
         # Update the random star information 
         randomStarInfoCopy = randomStarInfo.copy()
         # Save the info in a session's key
         session['randomStar'] = randomStarInfoCopy
 
+    if 'randomImageIndex' in session:
+     randomIndex = session['randomImageIndex']
+
+    else:
+       randomIndex = random.randint(0, 5)
+       session['randomImageIndex'] = randomIndex
     # Stores the Nasa base search url
     base_url = 'https://images-api.nasa.gov/search'
     # Request the url from the NASA API using the user's input as a query
@@ -258,7 +274,7 @@ def getStarImage():
     #   # Store data as a JSON file (a python dictionary)
     data = url_NASA_image.json()
     # app.logger.info(data)
-    firstEl = data['collection']['items'][5]
+    firstEl = data['collection']['items'][randomIndex]
     # # Get the first image in the links list
     imgFromNasa = firstEl['links'][0]['href']
     # app.logger.info(imgFromNasa)
