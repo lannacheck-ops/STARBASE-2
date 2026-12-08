@@ -202,6 +202,53 @@ input[type=submit]:hover {
   color: rgb(0, 255, 47);
 }
 
+/* TOP EMPLOYEE WIDGET */
+.top_employee_container {
+  position: fixed;
+  top: 20%;
+  left: 70%;
+  width: 25%;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  border: solid 2px rgb(0, 255, 47);
+  border-radius: 4px;
+  padding-bottom: 20px;
+}
+
+.retrive_image {
+  position: relative;
+  /* top: 50%; */
+  left: 50%;
+  transform: translate(-50%, 0);
+  padding: 20px;
+  padding-bottom: 30px;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+}
+
+.retrive_image img {
+  text-align: center;
+  width: 100%;
+  height: auto;
+}
+
+
+.top_employee_container h3 {
+  padding: 20px;
+  text-align: center;
+}
+
+.top_employee_container p {
+  padding: 10px;
+  opacity: 0.7;
+}
+
+.top_employee_container p:hover {
+  opacity: 1;
+}
+
 /*SIGN UP WIDGET*/
 .starbase_signup {
   position: fixed;
@@ -256,6 +303,29 @@ input[type=submit]:hover {
     transform: translate(0, 0);
     border-color: white;
   }
+}
+
+.score_bar {
+  height: 10px;
+  background-color: rgb(0, 255, 47);
+  margin-left: 10px;
+}
+
+#score_tooltip {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  background: rgb(75, 80, 73);
+  color: white;
+  font-size: 15px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  z-index: 1000;
+}
+
+header h2 {
+  padding: 10px;
+  color: #004e93;
 }
 
 .animate-shake {
@@ -348,6 +418,22 @@ body.scrollable-page {
 .output {
   font-size: 25px;
   font-family: "Hacker";
+}
+
+.assignment p {
+  font-size: 25px;
+  font-family: "Hacker";
+  opacity: 0.7;
+}
+
+.assignment h3 {
+  font-size: 25px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.assignment p:hover {
+  opacity: 1;
 }
 
 body.scrollable-page::-webkit-scrollbar {

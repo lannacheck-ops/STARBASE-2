@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{url_for('static', filename='css/base.css') }}" />
+  <title>STARBASE</title>
+  {% block scriptblock %}{% endblock %}
+</head>
+<h1>STARBASE</h1>
+
+{% block header %}
+
+<body class="{% block body_class %}{% endblock %}">
+  <header>
+    <h2>{{session['user_name']}}</h2>
+    <nav class="side-nav">
+      <section class="nav-top">
+        <ul>
+          <li><a href="{{ url_for('welcomePage') }}"> > HOME</a></li>
+          <li><a href="{{ url_for('star_page') }}"> > STARDEX</a></li>
+          <li><a href="{{ url_for('getStarImage') }}"> > ASSIGNMENTS</a></li>
+          <li><a href="{{ url_for('menu') }}"> > MENU</a></li>
+        </ul>
+      </section>
+    </nav>
+  </header>
+  {% endblock %}
+  <main>{% block content %} {% endblock %}</main>
+
+  <footer class="page-footer">
+    <p class="footer-left">STARBASE // END OF TRANSMISSION</p>
+  </footer>
+</body>
+
+</html>

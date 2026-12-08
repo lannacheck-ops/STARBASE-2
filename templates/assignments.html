@@ -4,25 +4,25 @@
 {% endblock %}
 {%block content %}
 <div class="star-page">
-  <div class="output">
-    <p>Random Star: ???</p>
+  <div class="assignment">
+    <h3>Missing Star: ???</h3>
     <p>
-      Random Star Colour: {% if "colour" in redactedFields %} REDACTED {% else
+      Missing Star Colour: {% if "colour" in redactedFields %} REDACTED {% else
       %} {{randomStar["colour"]}} {% endif %}
     </p>
 
     <p>
-      Random Star Distance: {% if "distance" in redactedFields %} REDACTED {%
+      Missing Star Distance: {% if "distance" in redactedFields %} REDACTED {%
       else %} {{randomStar["distance"]}} {% endif %}
     </p>
 
     <p>
-      Random Star Constellation: {% if "constellation" in redactedFields %}
+      Missing Star Constellation: {% if "constellation" in redactedFields %}
       REDACTED {% else %} {{randomStar["constellation"]}} {% endif %}
     </p>
 
     <p>
-      Random Star Brightness: {% if "brightness" in redactedFields %} REDACTED
+      Missing Star Brightness: {% if "brightness" in redactedFields %} REDACTED
       {% else %} {{randomStar["brightness"]}} {% endif %}
     </p>
   </div>
@@ -36,4 +36,13 @@
     </form>
   </div>
 
-  {% endblock %}
+  <div class="top_employee_container">
+    <h3>TOP EMPLOYEES</h3>
+  </div>
+  <div id="score_tooltip"></div>
+
+</div>
+
+
+
+{% endblock %}

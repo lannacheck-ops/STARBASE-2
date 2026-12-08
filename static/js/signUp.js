@@ -117,7 +117,7 @@ window.onload = function () {
                 </div></p>`
         }
         else {
-            window.location.href = "/welcomePage";
+            window.location.href = "/menu";
         }
     }
 };

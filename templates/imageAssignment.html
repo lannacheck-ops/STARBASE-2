@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block scriptblock %}
+<script src="{{url_for('static',filename='js/submitImageAssignment.js')}}"></script>
+{% endblock %}
+<!-- Override the header-->
+{% block body_class %}scrollable-page{% endblock %}
+
+{% block content %}
+<div class="retrive_image"><img src={{imgPath}} /></div>
+
+{% endblock %}

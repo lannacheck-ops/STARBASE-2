@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for
 import random
 import os
 import json
+import requests
 from flask_pymongo import PyMongo
 from dotenv import load_dotenv
 
@@ -41,6 +42,7 @@ def passToFlask():
             return ({"test-response": 'NO USER FOUND'})
         else:
             session['user_name']= request.args['input_name']
+            session['score']= results['score']
             return ({"test-response": results["user_name"]})
           #return the file name
         
@@ -59,6 +61,7 @@ def postUserAccount():
         if userNameResult is None:       
             res = mongo.db.starbase_UserInfo.insert_one(dataToMongo)
             session['user_name']= request.form['input_name']
+            session['score']= userNameResult['score']
             #return the user name
             return({"response":request.form['input_name']})
         # If the username already exists send already exists message
@@ -82,7 +85,18 @@ def star_page():
             ]
     return render_template("star_page.html", stars=stars, query=query)
 
-
+@app.route('/updateScore')
+def updateScore():
+    try:
+        updateScore =  mongo.db.starbase_UserInfo.find_one_and_update(
+            {'user_name' :session['user_name']},
+            {'$set':{'score': session['score']}}
+            )
+        return ({'score': session['score']})
+          
+        
+    except Exception as e:
+        print(e)
 @app.route('/assignments')
 def assignments():
     # session.clear()
@@ -129,28 +143,17 @@ def submit_assignments():
     currentGuess = request.args['input_name']
     if session['randomStar']['name'].lower() == currentGuess.lower():
         starMatch = True
+        session['score'] += 1
     else:
         starMatch = False
     app.logger.info(session['submittedNames'], starMatch)
     session['starMatch'] = starMatch
     return ({'assignmentDone': starMatch, 'starName': session['randomStar']['name']})
 
-# @app.route('/submitAssignments', methods = ['POST', 'GET'])
-# def submit_assignments():
-#     if 'submittedNames' in session:
-#         session['submittedNames'] = session['submittedNames']
-#     else:
-#          session['submittedNames'] = []
-
-#     session['submittedNames'].append(request.form['input_name'])
-#     currentGuess = session['submittedNames'][-1]
-#     if session['randomStar']['name'].lower() == currentGuess.lower():
-#         starMatch = True
-#     else:
-#         starMatch = False
-#     app.logger.info(session['submittedNames'], starMatch)
-#     session['starMatch'] = starMatch
-#     return redirect(url_for('assignments'))
+@app.route('/fetchScoreData')
+def fetchScoreData():
+    result = mongo.db.starbase_UserInfo.find().sort("score",-1)
+    return({'result': result})
 
 @app.route('/assignmentsDone', methods = ['POST'])
 def did_assignments():
@@ -187,4 +190,42 @@ def did_assignments():
         
     return '', 204
 
+@app.route('/menu')
+def menu():
+    return render_template('menu.html')
+@app.route('/imageWelcomePage')
+def imageWelcomePage():
+    return render_template('imageWelcomePage.html')
+@app.route('/getStarImage')
+def getStarImage():
+# If there is a random star in session set the randomstar to that session key
+    if 'randomStar' in session:
+         randomStarInfoCopy = session['randomStar']
+    # If there is no random star generated in the sesssion create a new one
+    else:
+        # Choose a random star from the filtered star list
+        randomStar = random.choice(filtered_stars)
+        
+        assignStarInfo(randomStar)
+        # Update the random star information 
+        randomStarInfoCopy = randomStarInfo.copy()
+        # Save the info in a session's key
+        session['randomStar'] = randomStarInfoCopy
+
+    # Stores the Nasa base search url
+    base_url = 'https://images-api.nasa.gov/search'
+    # Request the url from the NASA API using the user's input as a query
+    url_NASA_image = requests.get(base_url, params={'q': session['randomStar']['colour'].lower() + ' ' + 'star' , 'media_type': 'image'})
+    app.logger.info(f'STAR: {session['randomStar']['brightness'].lower()}' )
+    app.logger.info(f'URL: {url_NASA_image}' )
+    #   # Store data as a JSON file (a python dictionary)
+    data = url_NASA_image.json()
+    # app.logger.info(data)
+    firstEl = data['collection']['items'][5]
+    # # Get the first image in the links list
+    imgFromNasa = firstEl['links'][0]['href']
+    # app.logger.info(imgFromNasa)
+    # # Replace the empty space to with 20% to follow url syntax
+    imgFromNasa.replace(' ', '20%')
+    return render_template("imageAssignment.html",imgPath = imgFromNasa)
 app.run(debug=True)
