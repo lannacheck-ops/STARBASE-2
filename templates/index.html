@@ -2,15 +2,12 @@
 {% block scriptblock %}
 <script src="{{url_for('static',filename='js/signUp.js')}}"></script>
 {% endblock %}
+<!-- Override the header block with nothing -->
+{% block header %}
+{% endblock %}
+
+
 {% block content %}
-<p class="welcome-msg_1">Welcome, STARBASE employee.</p>
-
-<p class="welcome-msg_2">
-  We are happy to have you as part of our organization.<br>
-  Your role in furthering our exploration objectives is important to our
-  continued operations.<br>
-</p>
-
 <div class="starbase_signup">
   <h2>WELCOME TO STARBASE</h2>
   <p>Before you proceed log into an existing account or create a new one</p>
@@ -22,8 +19,6 @@
       ADD USER
     </button>
   </div>
-
-  <p>Keep up the good work</p>
 </div>
 
 

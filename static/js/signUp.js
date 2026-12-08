@@ -4,38 +4,38 @@ window.onload = function () {
     let logInBtn = document.querySelector("#logIn");
     let signUpBtn = document.querySelector("#signUp");
 
-    logInBtn.addEventListener("click", () => {
+    // logInBtn.addEventListener("click", () => {
 
-        starbaseBaseSignUp.innerHTML =
-            `<h2>LOG INTO YOUR ACCOUNT</h2>
-            <form id="logInForm" action="">
-                <p><label>INPUT USER NAME:</label></p>
-                <p>
-                    <input type="text" maxlength="20" placeholder="Ex:Luna" name="input_name" required />
-                    <input id="submitLogIn" type="submit" value="SUBMIT"/>
-                </p>
-            </form>`;
+    //     starbaseBaseSignUp.innerHTML =
+    //         `<h2>LOG INTO YOUR ACCOUNT</h2>
+    //         <form id="logInForm" action="">
+    //             <p><label>INPUT USER NAME:</label></p>
+    //             <p>
+    //                 <input type="text" maxlength="20" placeholder="Ex:Luna" name="input_name" required />
+    //                 <input id="submitLogIn" type="submit" value="SUBMIT"/>
+    //             </p>
+    //         </form>`;
 
-        let logInForm = document.querySelector("#logInForm");
+    //     let logInForm = document.querySelector("#logInForm");
 
-        logInForm.addEventListener("submit", function (event) {
+    //     logInForm.addEventListener("submit", function (event) {
 
-            event.preventDefault();
+    //         event.preventDefault();
 
-            console.log("searched");
+    //         console.log("searched");
 
-            let formData = new FormData(logInForm);
-            const queryString = new URLSearchParams(formData).toString();
+    //         let formData = new FormData(logInForm);
+    //         const queryString = new URLSearchParams(formData).toString();
 
-            fetch("/passToFlask?" + queryString)
-                .then(response => response.json())
-                .then(jsonData => {
-                    console.log(jsonData);
-                    displayResponse(jsonData["test-response"]);
-                });
-        });
+    //         fetch("/passToFlask?" + queryString)
+    //             .then(response => response.json())
+    //             .then(jsonData => {
+    //                 console.log(jsonData);
+    //                 displayResponse(jsonData["test-response"]);
+    //             });
+    //     });
 
-    });
+    // });
 
     starbaseBaseSignUp.addEventListener("click", (event) => {
 
@@ -68,21 +68,53 @@ window.onload = function () {
                         }
                     );
                     let resJSON = await res.json();
-                    displayResponse(resJSON["user_name"])
+                    displayResponse(resJSON['response'])
                     console.log(resJSON);
                 } catch (err) {
                     console.log(err);
                 }
             })
         }
+        if (event.target.id === "logIn") {
+            starbaseBaseSignUp.innerHTML =
+                `<h2>LOG INTO YOUR ACCOUNT</h2>
+            <form id="logInForm" action="">
+                <p><label>INPUT USER NAME:</label></p>
+                <p>
+                    <input type="text" maxlength="20" placeholder="Ex:Luna" name="input_name" required />
+                    <input id="submitLogIn" type="submit" value="SUBMIT"/>
+                </p>
+            </form>`;
+
+            let logInForm = document.querySelector("#logInForm");
+
+            logInForm.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                console.log("searched");
+
+                let formData = new FormData(logInForm);
+                const queryString = new URLSearchParams(formData).toString();
+
+                fetch("/passToFlask?" + queryString)
+                    .then(response => response.json())
+                    .then(jsonData => {
+                        console.log(jsonData);
+                        displayResponse(jsonData["test-response"]);
+                    });
+            });
+        }
     });
 
 
     function displayResponse(theResult) {
         if (theResult == 'NO USER FOUND' || theResult == 'USER ALREADY EXISTS') {
-            starbaseBaseSignUp.innerHTML = `<p>${theResult}</p> <p><button type="button" id="signUp">
-                    ADD USER
-                </button></p>`
+            starbaseBaseSignUp.innerHTML = `<h2>${theResult}</h2> <p>
+            <div class="button_container">
+            <button type="button" id="logIn">LOG IN</button>
+    <button type="button" id="signUp">ADD USER</button>
+                </div></p>`
         }
         else {
             starbaseBaseSignUp.innerHTML = `<h3>WELCOME ${theResult}</h3> `;

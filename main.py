@@ -31,11 +31,9 @@ def homepage():
 @app.route('/passToFlask')
 def passToFlask():
     searchField = request.args['input_name']
-    app.logger.info('go mongo')
     try:
         results = mongo.db.starbase_UserInfo.find_one({"user_name": searchField})
-        if results is None:
-            
+        if results is None:          
             return ({"test-response": 'NO USER FOUND'})
         else:
             return ({"test-response": results["user_name"]})
@@ -46,17 +44,20 @@ def passToFlask():
 @app.route('/postUserAccount', methods = ['POST'])
 def postUserAccount():
     
-    dataToMongo = {'user_name': request.form['input_name']}
+    dataToMongo = {
+        'user_name': request.form['input_name'],
+        'score': 0
+        }
     try:
         userNameResult =  mongo.db.starbase_UserInfo.find_one({"user_name": request.form['input_name']})
         # If the username is not already in the database it can be added to the database
-        if userNameResult is None:       
+        if userNameResult['user_name'] is None:       
             res = mongo.db.starbase_UserInfo.insert_one(dataToMongo)
             #return the user name
-            return({"user_name":request.form['input_name']})
+            return({"response":request.form['input_name']})
         # If the username already exists send already exists message
         else:
-            return ({"test-response": 'USER ALREADY EXISTS'})
+            return ({"response": 'USER ALREADY EXISTS'})
         
     
     except Exception as e:
