@@ -198,6 +198,8 @@ def imageWelcomePage():
     return render_template('imageWelcomePage.html')
 @app.route('/getStarImage')
 def getStarImage():
+    starColours = ['red', 'orange', 'yellow-white', 'yellow', 'blue-white', 'blue', 'white']
+    starMag = ['Dim', 'Moderately Bright', 'Bright', 'Very Bright']
 # If there is a random star in session set the randomstar to that session key
     if 'randomStar' in session:
          randomStarInfoCopy = session['randomStar']
@@ -227,5 +229,5 @@ def getStarImage():
     # app.logger.info(imgFromNasa)
     # # Replace the empty space to with 20% to follow url syntax
     imgFromNasa.replace(' ', '20%')
-    return render_template("imageAssignment.html",imgPath = imgFromNasa)
+    return render_template("imageAssignment.html",imgPath = imgFromNasa, starColours = starColours, starBrightness = starMag)
 app.run(debug=True)

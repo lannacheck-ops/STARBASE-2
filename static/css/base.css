@@ -159,6 +159,11 @@ p {
   padding: 10px;
 }
 
+#starAttributesForm p {
+  /* width: 30%; */
+  padding: 10px;
+}
+
 label {
   font-family: "Digital";
   font-size: clamp(11px, 1.1vw, 17px);
@@ -217,15 +222,37 @@ input[type=submit]:hover {
 }
 
 .retrive_image {
-  position: relative;
-  /* top: 50%; */
-  left: 50%;
-  transform: translate(-50%, 0);
+  position: absolute;
+  top: 60%;
+  left: 70%;
+  transform: translate(-50%, -50%);
   padding: 20px;
   padding-bottom: 30px;
   justify-content: center;
   align-items: center;
-  width: 40%;
+  width: 35%;
+}
+
+#starAttributesForm label {
+  padding-bottom: 10px;
+}
+
+select option:checked {
+  background-color: rgb(0, 114, 21);
+}
+
+.select_input {
+  font-family: "Hacker";
+  background-color: black;
+  color: white;
+  font-size: 15px;
+  border: 2px solid rgb(0, 255, 47);
+  padding: 5px;
+}
+
+.select_input select {
+  display: none;
+  /*hide original SELECT element: */
 }
 
 .retrive_image img {
