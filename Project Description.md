@@ -1,43 +1,44 @@
 # DESCRIPTION
 
-Our project is called STARBASE, a fictional space company that investigates and observes stars. Our idea for this project was to have a way to collect data and showcase it in an unconventional way through a game.
-As a new employee, your job is done all in the office. At the end of every day, you are given data from the astronauts, and you have to figure out which star systems they went to. You are given the star's colour, its distance in light years from earth, the magnitude of their brightness and which constellation they are part of. Space explorations are hard, and astronauts return with limited information about the celestial body they visit. So using the information you’re given, you need to go search through the STARDEX to find which stars match the information that the astronaut provides you. 
+STARBASE 2 is a continuation of the STARBASE project I did with Aliyah. STARBASE 2 still follows the same premise as STARBASE, which is a game where players become employees of a fictional space company called STARBASR that investigates and observes stars. Your role as an employee is to match and revise star data provide to you to ensure each data is recorded accurately. To visit the original STARBASE project visit this page: ___________
+
+
+In this version of STARBASE, players have access to two new features. The first feature being the ability to log into their personal employee using a username and also having the choice between two game modes: Normal mode and Reverse mode. Although this version of STARBASE includes new features, the game still follows the theme of investigating and observing stars to further the star intelligence and make STARBASE the best space company with the smartest employees.
+
+This second version of STARBASE was also highly inspired by the amazing feedback Aliyah and I receieved when we presented our project. So a huge thank you to everyone who took their tiime to write those comments.
 
 # INSPIRATION
 
-Our project had a few inspirations. The visual and aesthetic inspiration comes from the game Lethal Company, where we wanted to create a terminal like the one in the game:
+Since I didn't change the original premise of the game, the insipirations mostly stayed the same as the ones Aliyah and I used to create the first version.
 
 <img width="825" height="464" alt="image1" src="https://github.com/user-attachments/assets/092c05bb-4e94-476f-8ef3-2b58e6ee1f3a" />
 
 *Figure 1. Screenshot of Lethal Company Terminal*
 
-We actually opened the game and played around to get more ideas from it. Initially, we also wanted to have some of the same mechanics, like a scanning function. In lethal company, you can scan your surroundings, and you'll receive data that tells you what you're looking at. We wanted to create something similar where you could scan whatever star you're looking at, and it will give you information on it, but not all the information is available. But we felt that would be a really hard mechanic and too much to accomplish with the time we had, so we kept the information part, where you're given a dataset, and some of the information in the dataset is redacted. 
+Although I didn't have a specific inspiration in mind, I was highly inspired by the leaderboard system in most mobile games. I wanted the game to feel more competitive and connected to other users, so a visual leaderboard system seemed like the best way to signal to players that position the employee hierarchy. My intention with this system was to create a sense of urgency in players, encouraging them to get as many tasks as possible done to step up in the hierarchy.
 
-Another point of inspiration came from the game Krillion, where you are asked questions and have to give answers. The more niche your answer is, the better. Obviously we did not take the same mechanic, but the question and answer format is what inspired us for the input aspect of our project. 
+# GAMEPLAY/FEATURES
 
-# PROCESS
+## EMPLOYEE DATA
+As soon as players open the game, they are prompted to either log into an existing employee profile or create a new profile with a username.
+
+By clicking the log in button, players are prompted to enter their username, but if the username entered isn't an existing profile, the player is told the profile doesn't exist and they are given the option to either log into a new account or create a new account. 
+
+By clicking the create new account, players are prompted to enter a username. If the username entered is not an existing user, a new user is created and the game automatically logs into the created profile. If the username entered is already an existing user, the player is told the profile already exits and they are brought back to the log in and create a new account page.
+
+The user profiles store the player score. 
+## NORMAL MODE
+
+
+## REVERSE MODE
+
+# EXPERIMAENTATION
 
 We also talked through a lot of different iterations of the game. At first we created a whole story behind STARBASE to give it a little more life, but with time constraints and for the sake of simplicity, we just went with a terminal program. At first, we wanted to use both the space catalog API, as well as the NASA images API. Together, when a user searches for a specific star, we want to have an image of that star displayed on the page from the NASA images API, and have both of them communicate to display something on the page. But with the terminal functionality, we felt that that didn't really fit with the idea. 
 
 Overall, we had a lot of fun creating this project because we went with a theme that unconventionally reflected the reading in a way that isn't necessarily positive or negative. We usually tend to see data retention and usage in a bad way, so it was our way of showing how you can use data in a way that isn't bad.
 
-# RELATION TO THE READINGS
 
-## A Sea of Data: Apophenia and Pattern (Mis-)Recognition
-
-In this reading, Steyerl talks about how we try to find patterns and meaning in large amounts of data, specifically when she discusses apophenia, which is when we start seeing connections or patterns in information that might not even be there.
-
-We connected this reading to STARBASE because the main idea of the game is to identify stars by finding patterns in the information given to the players. For example, players have to look through the STARDEX to find stars that have similar properties to the one assigned to them, compare the information, and try to recognize patterns that will help them figure out which star they're looking for.
-
-In addition, Steyerl discusses the concept of separating signal and noise. Especially in an era where we constantly bombarded with information, whether it is ads, or social media posts, our brains have began to adapt to filter out what information is considered important or as Steyerl discusses, what information is recognized as signal. In our game, this concept of signal versus noise manifests itself in the way players filter through the star data in STARDEX and try to ignore the noise and find the signal which is the star they are searching for to complete their assignment. We originally didn't intend for this outcome with the game but it became apparent that as we played, the other stars became unimportant compared to the star we were actually searching for and that made us realize how much the importance of a piece of data relies in the hands of the people using said data.
-
-## The Point of Collection
-
-In this text, Onuoha discusses how data is affected by the way it is collected. Which means, the information that ends up in a dataset depends on what people choose to collect, how they collect it, and what they decide to include or leave out.
-
-This relates to STARBASE because the game uses information from an external API, and although we didn't create or collect all this data ourselves, we decided which data was worth displaying by filtering and reorganizing it before presenting it to the player.
-
-For instance, we created categories for star colours, distances, and brightness instead of displaying only the raw numerical values that were available in the API. This was done to not only make it easier for users to search for stars in the STARDEX but also make the the data more readable for a regular person who might not be familiar with astronomy terms. This means we're making decisions about how the information is presented and how players are expected to understand it.
 
 <img width="472" height="645" alt="image" src="https://github.com/user-attachments/assets/6e985be7-f299-4c04-ba4e-3511c4693800" />
 

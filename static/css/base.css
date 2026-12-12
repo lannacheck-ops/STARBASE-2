@@ -46,21 +46,25 @@ body {
 
 .welcome-msg_1,
 .welcome-msg_2,
-.welcome-msg_3 {
+.welcome-msg_3,
+.welcome-msg_4 {
   font-size: clamp(18px, 2vw, 30px);
   font-family: "Hacker";
   cursor: default;
-  padding-top: 15px;
-  margin: 0 10px 0;
+  padding-top: 10px;
+  margin-left: 0;
+  margin-top: 20px;
 }
+
 
 .welcome-msg_1 {
   margin-top: 30px;
 }
 
-.welcome-msg_3 {
-  margin: 50px 10px 0;
-}
+/* 
+.welcome-msg_4 {
+  margin-top: 20px;
+} */
 
 .side-nav {
   display: flex;
