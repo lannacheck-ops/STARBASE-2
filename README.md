@@ -41,6 +41,8 @@ Thank you for your continued patronage.
 
 ## Author
 Lanna
+## Co-Author
+[Aliyah]
 
 ## Description
 
