@@ -42,9 +42,9 @@ Thank you for your continued patronage.
 ## Author
 Lanna
 ## Co-Author
-[Aliyah]
+[Aliyah](https://github.com/xp30n)
 
 ## Description
 
-[DESCRIPTION](https://github.com/xp30n/STARBASE/blob/main/Poject%20Description.md)
+[DESCRIPTION](https://github.com/lannacheck-ops/STARBASE-2/blob/main/Project%20Description.md)
 
