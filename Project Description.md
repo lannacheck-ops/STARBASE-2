@@ -26,21 +26,28 @@ Most importantly, I wanted to challenge myself to revisit an existing project, r
 
 # SCREENSHOT
 <img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/bedc369b-79f4-4dbc-b330-417dff904b1f" />
+
 *Figure 1. Screenshot of The STARBASE log in page.*
 
+
 <img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/d7de6e42-d1e8-46ef-9498-60ab4ecd27f9" />
+
 *Figure 2. Screenshot of The STARBASE log in page. Logging into the profile with the username.*
 
 <img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/3adab84b-207f-4025-b710-1d46512c7faf" />
+
 *Figure 3. Screenshot of The STARBASE user home page. User has the option between the Normal game mode and the Reverse game mode.*
 
 <img width="1917" height="877" alt="image" src="https://github.com/user-attachments/assets/c00d74f5-dec4-40c4-8538-68f6056c50fc" />
+
 *Figure 4. Screenshot of The STARBASE Normal Mode Assignment Page with the Top Employee Leaderboard at the top right.*
 
 <img width="471" height="307" alt="image" src="https://github.com/user-attachments/assets/f816fc6d-3d75-4be4-91ec-297307c9f41f" />
+
 *Figure 5. Screenshot of a Close Up of the STARBASE Top Employee Leaderboard.*
 
 <img width="1917" height="872" alt="image" src="https://github.com/user-attachments/assets/7ff3d28d-d116-45c3-b5f0-a8c481c459ff" />
+
 *Figure 6. Screenshot of The STARBASE Reverse Mode Assignment Page with the Top Employee Leaderboard at the top right and the star image from the NASA API on the right.*
 
 
