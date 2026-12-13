@@ -1,67 +1,27 @@
 # DESCRIPTION
 
-STARBASE 2 is a continuation of the STARBASE project I did with Aliyah. STARBASE 2 still follows the same premise as STARBASE, which is a game where players become employees of a fictional space company called STARBASR that investigates and observes stars. Your role as an employee is to match and revise star data provide to you to ensure each data is recorded accurately. To visit the original STARBASE project visit this page: ___________
+STARBASE 2 is a continuation of the original STARBASE project I developed with Aliyah. The project explores how data collection and documentation can be presented in an unconventional way through an interactive game. Set within a fictional space company responsible for investigating and observing stars, players take on the role of employees whose job is to organize and verify astronomical information. Using incomplete datasets provided by astronauts, players must investigate the STARDEX, the company's star database, to identify the corresponding stars.
 
+My motivation for developing a second version was to revisit ideas that Aliyah and I initially wanted to explore but couldn't fully implement due to time constraints. I also wanted to build upon the positive feedback we received during our original presentation and experiment with ways to make the gameplay more engaging. Rather than completely changing the premise, I wanted to preserve the original experience while introducing new features that would give players more reasons to interact with the game.
 
-In this version of STARBASE, players have access to two new features. The first feature being the ability to log into their personal employee using a username and also having the choice between two game modes: Normal mode and Reverse mode. Although this version of STARBASE includes new features, the game still follows the theme of investigating and observing stars to further the star intelligence and make STARBASE the best space company with the smartest employees.
-
-This second version of STARBASE was also highly inspired by the amazing feedback Aliyah and I receieved when we presented our project. So a huge thank you to everyone who took their tiime to write those comments.
+My main intentions were to introduce personal employee profiles, expand the gameplay through a second game mode, and create a stronger sense of competition between players. I also wanted to improve my programming structure by making the existing code more modular and flexible, allowing me to experiment with new functionalities without having to rewrite large portions of the original project.
 
 # INSPIRATION
 
-Since I didn't change the original premise of the game, the insipirations mostly stayed the same as the ones Aliyah and I used to create the first version.
+Since I kept the original premise of STARBASE, most of my visual and conceptual inspirations remained the same as those Aliyah and I explored during the first version. These included the terminal aesthetic of *Lethal Company* and the question-and-answer mechanics of *Krillion*. However, I wanted to introduce additional elements that would make the second version feel more like an interactive workplace environment.
 
-<img width="825" height="464" alt="image1" src="https://github.com/user-attachments/assets/092c05bb-4e94-476f-8ef3-2b58e6ee1f3a" />
+One of my main inspirations for the employee leaderboard was the ranking systems found in many mobile games. I wanted STARBASE to feel more competitive and connected to other players, even though they might not be playing simultaneously. A visual leaderboard seemed like an effective way to establish an employee hierarchy and encourage players to complete more assignments to improve their rankings. I also wanted the personal employee profiles to reinforce the workplace concept by making players feel as though they were logging into an actual company account.
 
-*Figure 1. Screenshot of Lethal Company Terminal*
+# RESOURCES AND PROCESS
 
-Although I didn't have a specific inspiration in mind, I was highly inspired by the leaderboard system in most mobile games. I wanted the game to feel more competitive and connected to other users, so a visual leaderboard system seemed like the best way to signal to players that position the employee hierarchy. My intention with this system was to create a sense of urgency in players, encouraging them to get as many tasks as possible done to step up in the hierarchy.
+To develop STARBASE 2, I continued using the Spacecatalog API to retrieve astronomical information and experimented with incorporating the NASA Images API to display star imagery in Reverse Mode. I also used MongoDB to store employee usernames and scores, allowing player progress to persist between sessions. For the development of the website and its interactive features, I worked with HTML, CSS, JavaScript and Python through Flask.
 
-# GAMEPLAY/FEATURES
+I also relied on online documentation and experimentation to understand how to connect these different technologies. In particular, finding a way to retrieve relevant star images from NASA required testing different search queries and adapting my original approach when searching by star name proved unsuccessful.
 
-## EMPLOYEE DATA
-As soon as players open the game, they are prompted to either log into an existing employee profile or create a new profile with a username.
+# EXPECTED OUTCOMES
 
-By clicking the log in button, players are prompted to enter their username, but if the username entered isn't an existing profile, the player is told the profile doesn't exist and they are given the option to either log into a new account or create a new account. 
+Ultimately, I wanted STARBASE 2 to feel like a more complete and engaging experience while preserving the original concept. Through the addition of employee profiles, two game modes and a leaderboard, I hoped to create a stronger sense of progression, replayability and competition. I also wanted to make the interface more responsive through visual feedback and small animations that would help players understand their interactions.
 
-By clicking the create new account, players are prompted to enter a username. If the username entered is not an existing user, a new user is created and the game automatically logs into the created profile. If the username entered is already an existing user, the player is told the profile already exits and they are brought back to the log in and create a new account page.
+Most importantly, I wanted to challenge myself to revisit an existing project, recognize its limitations and use my growing technical knowledge to improve it. 
 
-The user profiles store the player score. 
-## NORMAL MODE
-
-
-## REVERSE MODE
-
-# EXPERIMAENTATION
-
-We also talked through a lot of different iterations of the game. At first we created a whole story behind STARBASE to give it a little more life, but with time constraints and for the sake of simplicity, we just went with a terminal program. At first, we wanted to use both the space catalog API, as well as the NASA images API. Together, when a user searches for a specific star, we want to have an image of that star displayed on the page from the NASA images API, and have both of them communicate to display something on the page. But with the terminal functionality, we felt that that didn't really fit with the idea. 
-
-Overall, we had a lot of fun creating this project because we went with a theme that unconventionally reflected the reading in a way that isn't necessarily positive or negative. We usually tend to see data retention and usage in a bad way, so it was our way of showing how you can use data in a way that isn't bad.
-
-
-
-<img width="472" height="645" alt="image" src="https://github.com/user-attachments/assets/6e985be7-f299-4c04-ba4e-3511c4693800" />
-
-*Figure 2. Screenshot of Spacecatalog API Object. The values framed in red were the ones used to determine the star categories*
-
-# SCREENSHOTS 
-
-<img width="1669" height="998" alt="Screenshot 2026-11-16 at 3 15 40 PM" src="https://github.com/user-attachments/assets/c481bc32-f22e-44c2-95ca-faa6501538d6" />
-
-*Figure 3. The STARBASE home page.*
-
-<img width="503" height="120" alt="Screenshot 2026-11-16 at 3 16 02 PM" src="https://github.com/user-attachments/assets/1f3e495f-460a-45df-8728-68d703c3daa9" />
-
-*Figure 4. The STARBASE STARDEX: No Results Found.*
-
-<img width="572" height="687" alt="Screenshot 2026-11-16 at 3 12 44 PM" src="https://github.com/user-attachments/assets/3d3368e9-31d1-4508-b887-dd38d3034b91" />
-
-*Figure 5. The STARBASE STARDEX: The star dataset.*
-
-<img width="503" height="460" alt="Screenshot 2026-11-16 at 3 14 59 PM" src="https://github.com/user-attachments/assets/6203dc61-7145-4fc6-889b-8ab52cbc4156" />
-
-*Figure 6. Searching for stars with the Perseus Constellation on STARDEX.*
-
-<img width="1668" height="993" alt="Screenshot 2026-11-16 at 3 15 23 PM" src="https://github.com/user-attachments/assets/3ea58926-023a-409d-8e1d-98c6d875997a" />
-
-*Figure 7. The STARBASE completed assignments page.*
+# SCREENSHOT
